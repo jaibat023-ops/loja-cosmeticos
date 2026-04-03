@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naturê | Cosméticos Naturais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --rose: #C9847A;
+      --rose-claro: #F2D5D0;
+      --rose-suave: #FDF5F4;
+      --verde: #6B8A6E;
+      --verde-claro: #E8F0E9;
+      --marrom: #4A3728;
+      --bege: #F7F0EA;
+      --cinza: #6B7280;
+      --branco: #FFFFFF;
+      --sombra: 0 4px 24px rgba(0,0,0,0.07);
+      --sombra-hover: 0 12px 40px rgba(0,0,0,0.13);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #333; background: var(--branco); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      background: var(--marrom); color: rgba(255,255,255,0.9);
+      text-align: center; padding: 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.05em;
+    }
+    .topbar span { color: var(--rose-claro); }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,132,122,0.15);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--marrom); font-weight: 700; letter-spacing: 0.05em; }
+    .logo span { color: var(--rose); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--cinza); font-size: 0.88rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-actions { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-icon { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--marrom); position: relative; }
+    .cart-count {
+      position: absolute; top: -6px; right: -6px;
+      background: var(--rose); color: white; font-size: 0.65rem;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+    .nav-cta {
+      background: var(--marrom); color: white; padding: 0.55rem 1.3rem;
+      border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--rose); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 92vh;
+      background: linear-gradient(135deg, var(--bege) 0%, var(--rose-suave) 50%, #f0e8e6 100%);
+      display: flex; align-items: center; padding: 60px 5%;
+      gap: 4rem; position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,132,122,0.12) 0%, transparent 70%);
+    }
+    .hero-text { flex: 1; max-width: 580px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: white; color: var(--rose); padding: 0.5rem 1.1rem;
+      border-radius: 50px; font-size: 0.78rem; font-weight: 600;
+      box-shadow: var(--sombra); margin-bottom: 1.8rem;
+      border: 1px solid var(--rose-claro);
+    }
+    .hero-text h1 { font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1.1; color: var(--marrom); margin-bottom: 1.2rem; }
+    .hero-text h1 em { color: var(--rose); font-style: italic; }
+    .hero-text p { font-size: 1rem; line-height: 1.8; color: var(--cinza); margin-bottom: 2rem; max-width: 480px; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn-primary {
+      background: var(--marrom); color: white; padding: 0.9rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--marrom); padding: 0.9rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: 0.92rem;
+      border: 2px solid var(--marrom); text-decoration: none; transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--marrom); color: white; }
+    .hero-stats { display: flex; gap: 2.5rem; }
+    .hero-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--marrom); font-weight: 700; }
+    .hero-stat .label { font-size: 0.75rem; color: var(--cinza); }
+
+    .hero-visual { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
+    .hero-main-card {
+      background: white; border-radius: 28px; padding: 2rem;
+      box-shadow: var(--sombra-hover); max-width: 320px; width: 100%;
+      text-align: center; position: relative;
+    }
+    .product-img-hero {
+      width: 200px; height: 200px; margin: 0 auto 1.2rem;
+      background: linear-gradient(135deg, var(--rose-suave), var(--rose-claro));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 5rem;
+    }
+    .hero-main-card h3 { font-size: 1.3rem; color: var(--marrom); margin-bottom: 0.3rem; }
+    .hero-main-card .price { font-size: 1.6rem; color: var(--rose); font-weight: 700; font-family: 'Cormorant Garamond', serif; }
+    .hero-main-card .price-old { font-size: 0.9rem; color: var(--cinza); text-decoration: line-through; margin-right: 0.5rem; }
+    .add-cart-btn {
+      width: 100%; background: var(--marrom); color: white; border: none;
+      padding: 0.85rem; border-radius: 14px; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; margin-top: 1rem; transition: background .2s;
+    }
+    .add-cart-btn:hover { background: var(--rose); }
+    .float-card {
+      position: absolute; background: white; border-radius: 16px;
+      padding: 0.8rem 1.1rem; box-shadow: var(--sombra-hover);
+      display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem;
+    }
+    .float-card-1 { top: 10%; left: -30px; }
+    .float-card-2 { bottom: 15%; right: -20px; }
+    .float-icon { font-size: 1.3rem; }
+    .float-label { color: var(--cinza); font-size: 0.72rem; }
+    .float-value { color: var(--marrom); font-weight: 600; }
+
+    /* ===== SEÇÕES BASE ===== */
+    section { padding: 90px 5%; }
+    .section-tag {
+      display: inline-block; background: var(--rose-suave); color: var(--rose);
+      padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.75rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.8rem;
+    }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--marrom); margin-bottom: 0.8rem; }
+    .section-sub { font-size: 0.95rem; color: var(--cinza); line-height: 1.8; max-width: 520px; }
+
+    /* ===== CATEGORIAS ===== */
+    #categorias { background: var(--bege); text-align: center; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+    .cat-card {
+      background: white; border-radius: 20px; padding: 2rem 1rem;
+      cursor: pointer; transition: all .2s; border: 2px solid transparent;
+    }
+    .cat-card:hover { border-color: var(--rose); transform: translateY(-4px); box-shadow: var(--sombra); }
+    .cat-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .cat-card h4 { font-size: 0.92rem; color: var(--marrom); font-family: 'Inter', sans-serif; font-weight: 600; }
+    .cat-card p { font-size: 0.75rem; color: var(--cinza); margin-top: 0.2rem; }
+
+    /* ===== PRODUTOS ===== */
+    #produtos { background: white; }
+    .produtos-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .filtros { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .filtro-btn {
+      background: var(--bege); color: var(--cinza); border: none;
+      padding: 0.5rem 1.1rem; border-radius: 50px; font-size: 0.82rem;
+      cursor: pointer; transition: all .2s; font-family: 'Inter', sans-serif;
+    }
+    .filtro-btn.active, .filtro-btn:hover { background: var(--marrom); color: white; }
+    .produtos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.8rem; }
+    .produto-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      box-shadow: var(--sombra); transition: all .25s; cursor: pointer;
+      border: 1px solid #f0ebe8;
+    }
+    .produto-card:hover { transform: translateY(-6px); box-shadow: var(--sombra-hover); }
+    .produto-img {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem; position: relative; overflow: hidden;
+    }
+    .produto-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--rose); color: white; font-size: 0.7rem;
+      padding: 0.25rem 0.7rem; border-radius: 50px; font-weight: 700;
+    }
+    .produto-fav {
+      position: absolute; top: 1rem; right: 1rem;
+      background: white; border: none; width: 34px; height: 34px;
+      border-radius: 50%; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--sombra); transition: transform .2s;
+    }
+    .produto-fav:hover { transform: scale(1.1); }
+    .produto-info { padding: 1.3rem; }
+    .produto-categoria { font-size: 0.72rem; color: var(--rose); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .produto-nome { font-size: 1.05rem; color: var(--marrom); margin: 0.3rem 0 0.2rem; }
+    .produto-desc { font-size: 0.8rem; color: var(--cinza); line-height: 1.6; margin-bottom: 1rem; }
+    .produto-footer { display: flex; align-items: center; justify-content: space-between; }
+    .produto-preco { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--marrom); font-weight: 700; }
+    .produto-preco-old { font-size: 0.82rem; color: var(--cinza); text-decoration: line-through; display: block; }
+    .add-btn {
+      background: var(--marrom); color: white; border: none;
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+      font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .add-btn:hover { background: var(--rose); transform: scale(1.1); }
+    .estrelas-prod { font-size: 0.75rem; color: #F59E0B; margin-bottom: 0.5rem; }
+
+    /* ===== BANNER ===== */
+    #banner {
+      background: linear-gradient(135deg, var(--marrom) 0%, #6B4C3B 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #banner::before {
+      content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(201,132,122,0.12);
+    }
+    #banner .section-tag { background: rgba(255,255,255,0.15); color: white; }
+    #banner .section-title { color: white; margin: 0 auto 1rem; }
+    #banner p { color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 2rem; line-height: 1.8; }
+    .banner-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: white; color: var(--marrom); padding: 0.9rem 2rem; border-radius: 50px; font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: all .2s; }
+    .btn-white:hover { background: var(--rose-claro); }
+    .btn-ghost { background: transparent; color: white; padding: 0.9rem 2rem; border-radius: 50px; font-weight: 600; font-size: 0.92rem; border: 2px solid rgba(255,255,255,0.4); text-decoration: none; transition: all .2s; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+    /* ===== DEPOIMENTOS ===== */
+    #depoimentos { background: var(--rose-suave); }
+    .dep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .dep-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: var(--sombra); }
+    .dep-stars { color: #F59E0B; font-size: 0.9rem; margin-bottom: 1rem; }
+    .dep-card p { color: var(--cinza); font-size: 0.9rem; line-height: 1.8; font-style: italic; }
+    .dep-autor { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.5rem; }
+    .dep-av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--rose-claro), var(--rose)); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: white; }
+    .dep-nome { font-weight: 600; font-size: 0.88rem; color: var(--marrom); }
+    .dep-sub { font-size: 0.75rem; color: var(--cinza); }
+
+    /* ===== NEWSLETTER ===== */
+    #newsletter {
+      background: var(--verde-claro);
+      display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;
+    }
+    .newsletter-text { flex: 1; min-width: 280px; }
+    .newsletter-text .section-tag { background: rgba(107,138,110,0.15); color: var(--verde); }
+    .newsletter-text .section-title { color: var(--marrom); }
+    .newsletter-text p { color: var(--cinza); line-height: 1.8; margin-top: 0.5rem; }
+    .newsletter-form { flex: 1; min-width: 280px; }
+    .input-group { display: flex; gap: 0; margin-bottom: 1rem; }
+    .input-group input {
+      flex: 1; padding: 0.9rem 1.2rem; border: 1.5px solid #D1E4D2;
+      border-right: none; border-radius: 12px 0 0 12px; font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; outline: none; background: white;
+    }
+    .input-group input:focus { border-color: var(--verde); }
+    .input-group button {
+      background: var(--verde); color: white; border: none;
+      padding: 0 1.5rem; border-radius: 0 12px 12px 0; font-weight: 600;
+      cursor: pointer; font-size: 0.88rem; transition: background .2s; white-space: nowrap;
+    }
+    .input-group button:hover { background: #587560; }
+    .newsletter-perks { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .perk { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--cinza); }
+
+    /* ===== CARRINHO LATERAL ===== */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-sidebar {
+      position: fixed; top: 0; right: -420px; width: 400px; max-width: 95vw;
+      height: 100vh; background: white; z-index: 201;
+      display: flex; flex-direction: column; transition: right .3s ease;
+      box-shadow: -4px 0 30px rgba(0,0,0,0.15);
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid #f0ebe8; }
+    .cart-header h3 { font-size: 1.3rem; color: var(--marrom); }
+    .close-cart { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--cinza); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem; }
+    .cart-empty { text-align: center; color: var(--cinza); padding: 3rem 0; font-size: 0.9rem; }
+    .cart-empty-icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+    .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f5f0ed; }
+    .cart-item-img { width: 60px; height: 60px; border-radius: 12px; background: var(--rose-suave); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+    .cart-item-info { flex: 1; }
+    .cart-item-nome { font-weight: 600; font-size: 0.88rem; color: var(--marrom); }
+    .cart-item-preco { font-size: 0.85rem; color: var(--rose); font-weight: 600; margin-top: 0.2rem; }
+    .cart-item-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+    .qty-btn { background: var(--bege); border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 0.9rem; transition: background .2s; }
+    .qty-btn:hover { background: var(--rose-claro); }
+    .qty-num { font-size: 0.88rem; font-weight: 600; color: var(--marrom); min-width: 20px; text-align: center; }
+    .remove-item { background: none; border: none; color: #ccc; cursor: pointer; font-size: 1rem; }
+    .cart-footer { padding: 1.5rem; border-top: 1px solid #f0ebe8; }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+    .cart-total-label { color: var(--cinza); font-size: 0.9rem; }
+    .cart-total-value { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--marrom); font-weight: 700; }
+    .checkout-btn { width: 100%; background: var(--marrom); color: white; border: none; padding: 1rem; border-radius: 14px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+    .checkout-btn:hover { background: var(--rose); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--marrom); color: rgba(255,255,255,0.7); padding: 3rem 5% 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: white; font-weight: 700; margin-bottom: 0.8rem; }
+    .footer-logo span { color: var(--rose-claro); }
+    .footer-desc { font-size: 0.85rem; line-height: 1.8; color: rgba(255,255,255,0.6); }
+    .footer-col h4 { color: white; font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--rose-claro); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--marrom); color: white; padding: 0.8rem 1.5rem;
+      border-radius: 50px; font-size: 0.85rem; font-weight: 600; z-index: 300;
+      transition: transform .3s; white-space: nowrap; box-shadow: var(--sombra-hover);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      #hero { flex-direction: column; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .float-card { display: none; }
+      .nav-links { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .produtos-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    🌿 Frete grátis nas compras acima de <span>R$ 199</span> | Use o cupom <span>NATURÊ10</span> e ganhe 10% de desconto
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Natur<span>ê</span></div>
+    <ul class="nav-links">
+      <li><a href="#categorias">Categorias</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#depoimentos">Avaliações</a></li>
+      <li><a href="#newsletter">Clube VIP</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <a href="#produtos" class="nav-cta">Comprar agora</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-badge">🌿 100% Natural & Vegano</div>
+      <h1>Beleza que <em>cuida</em> de você e do planeta</h1>
+      <p>Cosméticos naturais formulados com ingredientes orgânicos, sem parabenos, sem crueldade animal. Porque sua pele merece o melhor da natureza.</p>
+      <div class="hero-btns">
+        <a href="#produtos" class="btn-primary">🛍️ Ver coleção</a>
+        <a href="#categorias" class="btn-outline">Conhecer mais</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">15k+</div><div class="label">Clientes felizes</div></div>
+        <div class="hero-stat"><div class="num">98%</div><div class="label">Recomendam</div></div>
+        <div class="hero-stat"><div class="num">60+</div><div class="label">Produtos</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-card float-card-1">
+        <div class="float-icon">⭐</div>
+        <div><div class="float-value">4.9/5.0</div><div class="float-label">Avaliação média</div></div>
+      </div>
+      <div class="hero-main-card">
+        <div class="product-img-hero">🧴</div>
+        <h3>Sérum Facial Rosas</h3>
+        <div style="color:var(--cinza);font-size:0.8rem;margin-bottom:0.5rem;">Rosa Mosqueta + Vitamina C</div>
+        <div>
+          <span class="price-old">R$ 129,90</span>
+          <span class="price">R$ 89,90</span>
+        </div>
+        <button class="add-cart-btn" onclick="addToCart('Sérum Facial Rosas', 89.90, '🧴')">🛒 Adicionar ao carrinho</button>
+      </div>
+      <div class="float-card float-card-2">
+        <div class="float-icon">🚚</div>
+        <div><div class="float-value">Frete Grátis</div><div class="float-label">Acima de R$199</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section id="categorias">
+    <div class="section-tag">Categorias</div>
+    <h2 class="section-title">Explore nossa linha</h2>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon">✨</div>
+        <h4>Cuidados com a Pele</h4>
+        <p>18 produtos</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">💆</div>
+        <h4>Cabelos & Couro</h4>
+        <p>14 produtos</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">💄</div>
+        <h4>Maquiagem Natural</h4>
+        <p>12 produtos</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🛁</div>
+        <h4>Banho & Corpo</h4>
+        <p>10 produtos</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🌸</div>
+        <h4>Perfumaria</h4>
+        <p>8 produtos</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🎁</div>
+        <h4>Kits & Presentes</h4>
+        <p>6 produtos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="produtos">
+    <div class="produtos-header">
+      <div>
+        <div class="section-tag">Produtos em Destaque</div>
+        <h2 class="section-title">Mais amados pelas clientes</h2>
+      </div>
+      <div class="filtros">
+        <button class="filtro-btn active">Todos</button>
+        <button class="filtro-btn">Pele</button>
+        <button class="filtro-btn">Cabelos</button>
+        <button class="filtro-btn">Corpo</button>
+        <button class="filtro-btn">Kits</button>
+      </div>
+    </div>
+    <div class="produtos-grid">
+
+      <div class="produto-card">
+        <div class="produto-img" style="background:linear-gradient(135deg,#fdf0f0,#f9d8d5)">
+          🌹
+          <span class="produto-badge">-30%</span>
+          <button class="produto-fav">🤍</button>
+        </div>
+        <div class="produto-info">
+          <div class="produto-categoria">Cuidados com a Pele</div>
+          <h3 class="produto-nome">Sérum Facial Rosas</h3>
+          <div class="estrelas-prod">★★★★★ (248)</div>
+          <p class="produto-desc">Rosa mosqueta + vitamina C. Anti-idade, iluminador e hidratante intenso.</p>
+          <div class="produto-footer">
+            <div>
+              <span class="produto-preco-old">R$ 129,90</span>
+              <span class="produto-preco">R$ 89,90</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Sérum Facial Rosas', 89.90, '🌹')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <div class="produto-img" style="background:linear-gradient(135deg,#f0f5f0,#d5e8d5)">
+          🥑
+          <button class="produto-fav">🤍</button>
+        </div>
+        <div class="produto-info">
+          <div class="produto-categoria">Cabelos</div>
+          <h3 class="produto-nome">Máscara de Abacate</h3>
+          <div class="estrelas-prod">★★★★★ (183)</div>
+          <p class="produto-desc">Nutrição profunda com abacate e manteiga de karité para cabelos secos.</p>
+          <div class="produto-footer">
+            <div>
+              <span class="produto-preco">R$ 67,90</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Máscara de Abacate', 67.90, '🥑')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <div class="produto-img" style="background:linear-gradient(135deg,#fef5e7,#fde8c0)">
+          🍯
+          <span class="produto-badge">Novo</span>
+          <button class="produto-fav">🤍</button>
+        </div>
+        <div class="produto-info">
+          <div class="produto-categoria">Corpo</div>
+          <h3 class="produto-nome">Esfoliante de Mel</h3>
+          <div class="estrelas-prod">★★★★☆ (97)</div>
+          <p class="produto-desc">Esfoliante suave com mel, açúcar demerara e óleos essenciais de lavanda.</p>
+          <div class="produto-footer">
+            <div>
+              <span class="produto-preco">R$ 54,90</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Esfoliante de Mel', 54.90, '🍯')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <div class="produto-img" style="background:linear-gradient(135deg,#f5f0fd,#e0d5f5)">
+          💜
+          <span class="produto-badge">-20%</span>
+          <button class="produto-fav">🤍</button>
+        </div>
+        <div class="produto-info">
+          <div class="produto-categoria">Perfumaria</div>
+          <h3 class="produto-nome">Água de Lavanda</h3>
+          <div class="estrelas-prod">★★★★★ (312)</div>
+          <p class="produto-desc">Bruma corporal refrescante com lavanda francesa. Relaxante e duradoura.</p>
+          <div class="produto-footer">
+            <div>
+              <span class="produto-preco-old">R$ 79,90</span>
+              <span class="produto-preco">R$ 63,90</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Água de Lavanda', 63.90, '💜')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <div class="produto-img" style="background:linear-gradient(135deg,#fff5f0,#ffd5c0)">
+          🧡
+          <button class="produto-fav">🤍</button>
+        </div>
+        <div class="produto-info">
+          <div class="produto-categoria">Pele</div>
+          <h3 class="produto-nome">Hidratante Facial FPS 30</h3>
+          <div class="estrelas-prod">★★★★★ (421)</div>
+          <p class="produto-desc">Hidratante diário com proteção solar, vitamina E e ácido hialurônico.</p>
+          <div class="produto-footer">
+            <div>
+              <span class="produto-preco">R$ 84,90</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Hidratante Facial FPS 30', 84.90, '🧡')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <div class="produto-img" style="background:linear-gradient(135deg,#f0faf5,#c0e8d5)">
+          🎁
+          <span class="produto-badge">Kit</span>
+          <button class="produto-fav">🤍</button>
+        </div>
+        <div class="produto-info">
+          <div class="produto-categoria">Kits & Presentes</div>
+          <h3 class="produto-nome">Kit Cuidados Completo</h3>
+          <div class="estrelas-prod">★★★★★ (156)</div>
+          <p class="produto-desc">Sérum + Hidratante + Esfoliante + Necessaire exclusiva. Presente perfeito!</p>
+          <div class="produto-footer">
+            <div>
+              <span class="produto-preco-old">R$ 289,90</span>
+              <span class="produto-preco">R$ 219,90</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Kit Cuidados Completo', 219.90, '🎁')">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section id="banner">
+    <div class="section-tag">Edição Limitada</div>
+    <h2 class="section-title" style="max-width:500px;margin:0 auto 1rem;">Coleção Verão 2024 — Aromas Tropicais</h2>
+    <p>Novos produtos com ingredientes da floresta amazônica. Fragrâncias exclusivas que transportam você para a natureza.</p>
+    <div class="banner-btns">
+      <a href="#produtos" class="btn-white">Ver coleção</a>
+      <a href="#newsletter" class="btn-ghost">Receber novidades</a>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="section-tag">Avaliações</div>
+    <h2 class="section-title">O que nossas clientes dizem</h2>
+    <p class="section-sub" style="margin-bottom:2.5rem;">Mais de 15.000 clientes satisfeitas em todo o Brasil.</p>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p>"O sérum de rosas transformou minha pele! Em 3 semanas já vi diferença enorme nas manchas e minha pele ficou muito mais iluminada. Produto incrível, já indiquei para todas as minhas amigas!"</p>
+        <div class="dep-autor">
+          <div class="dep-av">C</div>
+          <div>
+            <div class="dep-nome">Carolina M.</div>
+            <div class="dep-sub">Cliente desde 2022 • São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p>"Finalmente encontrei produtos naturais que realmente funcionam! Meu cabelo estava horrível e depois da máscara de abacate ficou macio, brilhoso e sem frizz. Amei demais!"</p>
+        <div class="dep-autor">
+          <div class="dep-av">A</div>
+          <div>
+            <div class="dep-nome">Amanda R.</div>
+            <div class="dep-sub">Cliente desde 2023 • Belo Horizonte</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p>"Entrega super rápida, embalagem linda e produto maravilhoso! O kit de presentes foi um sucesso no aniversário da minha mãe. Ela amou tudo! Com certeza voltarei a comprar."</p>
+        <div class="dep-autor">
+          <div class="dep-av">F</div>
+          <div>
+            <div class="dep-nome">Fernanda L.</div>
+            <div class="dep-sub">Cliente desde 2023 • Curitiba</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="newsletter-text">
+      <div class="section-tag">Clube VIP Naturê</div>
+      <h2 class="section-title">Receba 15% de desconto na primeira compra</h2>
+      <p>Cadastre-se e faça parte do nosso clube exclusivo. Receba novidades, ofertas especiais e dicas de beleza natural direto no seu e-mail.</p>
+    </div>
+    <div class="newsletter-form">
+      <div class="input-group">
+        <input type="email" placeholder="Seu melhor e-mail..." />
+        <button>Quero desconto! 🌿</button>
+      </div>
+      <div class="newsletter-perks">
+        <div class="perk">✅ 15% de desconto</div>
+        <div class="perk">✅ Frete grátis</div>
+        <div class="perk">✅ Acesso antecipado</div>
+        <div class="perk">✅ Sem spam</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Natur<span>ê</span></div>
+        <p class="footer-desc">Cosméticos naturais, veganos e cruelty-free. Cuidando de você e do planeta desde 2018.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="#">Cuidados com a Pele</a></li>
+          <li><a href="#">Cabelos</a></li>
+          <li><a href="#">Corpo</a></li>
+          <li><a href="#">Perfumaria</a></li>
+          <li><a href="#">Kits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Nossos valores</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Trocas & Devoluções</a></li>
+          <li><a href="#">Rastrear pedido</a></li>
+          <li><a href="#">Fale conosco</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024 Naturê Cosméticos Naturais | CNPJ 12.345.678/0001-90 | Todos os direitos reservados
+    </div>
+  </footer>
+
+  <!-- CARRINHO LATERAL -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Meu Carrinho</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <span class="cart-empty-icon">🛍️</span>
+        Seu carrinho está vazio.<br>Adicione produtos para começar!
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total:</span>
+        <span class="cart-total-value" id="cartTotal">R$ 0,00</span>
+      </div>
+      <button class="checkout-btn">🔒 Finalizar Compra</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Produto adicionado ao carrinho!</div>
+
+  <script>
+    // Filtros
+    document.querySelectorAll('.filtro-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Favoritos
+    document.querySelectorAll('.produto-fav').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+      });
+    });
+
+    // Carrinho
+    let cart = [];
+
+    function toggleCart() {
+      document.getElementById('cartOverlay').classList.toggle('open');
+      document.getElementById('cartSidebar').classList.toggle('open');
+    }
+
+    function addToCart(nome, preco, icon) {
+      const existing = cart.find(i => i.nome === nome);
+      if (existing) { existing.qty++; }
+      else { cart.push({ nome, preco, icon, qty: 1 }); }
+      updateCart();
+      showToast(`✅ ${nome} adicionado!`);
+    }
+
+    function updateCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.preco * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="cart-empty"><span class="cart-empty-icon">🛍️</span>Seu carrinho está vazio.<br>Adicione produtos para começar!</div>';
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <div class="cart-item-img">${item.icon}</div>
+            <div class="cart-item-info">
+              <div class="cart-item-nome">${item.nome}</div>
+              <div class="cart-item-preco">R$ ${item.preco.toFixed(2).replace('.', ',')}</div>
+              <div class="cart-item-qty">
+                <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+                <span class="qty-num">${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                <button class="remove-item" onclick="removeItem(${idx})">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCart();
+    }
+
+    function removeItem(idx) { cart.splice(idx, 1); updateCart(); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
